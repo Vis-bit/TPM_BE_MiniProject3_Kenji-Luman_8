@@ -5,7 +5,7 @@ const POKEAPI_BASE_URL = "https://pokeapi.co/api/v2/pokemon";
 const DEMO_PASSWORD = "password1!";
 
 const SEED_USER = [
-  { id: 1, username: "admin", email: "admin@demo.test" },
+  { id: 1, username: "admin", email: "admin@demo.test", role: "ADMIN" },
   { id: 2, username: "ash", email: "ash.ketchum@gmail.com" },
 ];
 
@@ -168,6 +168,7 @@ async function seed() {
       create: {
         username: user.username,
         email: user.email,
+        role: user.role || "USER",
         passwordHash: passwordHash,
       },
     });
