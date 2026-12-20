@@ -73,6 +73,7 @@ Run database migrations:
 
 ```bash
 npx prisma migrate dev
+npx prisma generate
 ```
 
 Seed the database (optional):

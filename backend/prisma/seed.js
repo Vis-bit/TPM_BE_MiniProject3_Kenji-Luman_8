@@ -53,6 +53,44 @@ const SEED_POKEMON = [
   { name: "snorlax", category: "Powerhouse" },
 ];
 
+const CUSTOM_SEED_POKEMON = [
+  {
+    dexId: 1026,
+    name: "Phalanx",
+    baseExperience: 213,
+    heightMeters: 3,
+    weightKg: 323,
+    spriteUrl: "/pokemon_sprites/1/d2d21a71-744b-4adf-9386-930a0ed32e09.jpg",
+    hp: 4329,
+    attack: 12384,
+    defense: 10323,
+    typesText: "Knight",
+    abilitiesText:
+      "Invulnerability, Absolute Defense, Perseverance, Damage Nullification, Magic Nullification, Poison Resistance, Sleep Resistance",
+    movesText: "Ground Splitter, Air Slash, Parry, Guard",
+    isCustom: true,
+    userId: 1,
+    categoryName: "Powerhouse",
+  },
+  {
+    dexId: 1027,
+    name: "Metagross Ex",
+    baseExperience: 210,
+    heightMeters: 3.5,
+    weightKg: 502,
+    spriteUrl: "/pokemon_sprites/4/ef6f5fff-96a6-41c3-a0f7-e6fc9544b739.jpg",
+    hp: 12020,
+    attack: 88,
+    defense: 8938,
+    typesText: "Mecha",
+    abilitiesText: "Complete Biological Resistance, Arrogance",
+    movesText: "Barrier, Gift, Plasma Beam, Flight, Magnetic Field",
+    isCustom: true,
+    userId: 2,
+    categoryName: "Powerhouse",
+  },
+];
+
 function formatLabel(slug = "") {
   return slug
     .split("-")
@@ -159,6 +197,26 @@ async function seed() {
       where: { name: data.name },
       update: data,
       create: data,
+    });
+
+    seededCount += 1;
+  }
+
+  console.log(`Seeding ${CUSTOM_SEED_POKEMON.length} custom Pokémon...`);
+  for (const custom of CUSTOM_SEED_POKEMON) {
+    const categoryId = categoryMap.get(custom.categoryName);
+    const { categoryName, ...entryData } = custom;
+
+    await prisma.pokemonEntry.upsert({
+      where: { name: entryData.name },
+      update: {
+        ...entryData,
+        categoryId,
+      },
+      create: {
+        ...entryData,
+        categoryId,
+      },
     });
 
     seededCount += 1;
