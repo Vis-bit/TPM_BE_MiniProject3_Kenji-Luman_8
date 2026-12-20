@@ -16,12 +16,6 @@ backend/dist/
 frontend/dist/
 *.tsbuildinfo
 
-# Uploaded sprites (keep folder structure if needed via .gitkeep)
-backend/src/pokemon_sprites/*
-!backend/src/pokemon_sprites/.gitkeep
-backend/generated/pokemon_sprites/
-backend/generated/src/pokemon_sprites/
-
 # Logs & OS / editor junk
 logs/
 *.log
