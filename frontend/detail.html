@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pokémon Details · PokeSearch</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="icon" type="image/svg" href="public/favicon.svg" />
+    <script type="module" src="./src/detail.js"></script>
+    <script type="module" src="./src/ui/redirect.js"></script>
+    <script type="module" src="./src/nav.js" defer></script>
+  </head>
+  <body>
+    <!-- Loading State -->
+    <div id="detail-loading" class="detail-state-box">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Loading…</p>
+    </div>
+
+    <!-- Error State -->
+    <div id="detail-error" class="detail-state-box" hidden>
+      <p id="detail-error-msg" class="status error" role="alert"></p>
+      <a href="index.html" class="back-link">← Back to Pokédex</a>
+    </div>
+
+    <!-- Main Detail Content -->
+    <main id="detail-content" hidden>
+      <div id="hero-band" class="hero-band">
+        <div class="hero-inner">
+          <div class="hero-nav">
+            <a href="index.html" class="back-link">← Back</a>
+            <div class="actions">
+              <button id="detail-edit-btn" type="button" class="btn-edit">
+                ✎ Edit
+              </button>
+              <button id="detail-delete-btn" type="button" class="btn-delete">
+                <img src="public/delete.svg" alt="delete-icon" /> Delete
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-content">
+            <div class="hero-text">
+              <div class="hero-meta">
+                <span id="detail-dex-id" class="detail-dex-id"></span>
+                <span id="detail-custom-badge" class="badge custom-badge" hidden
+                  >Custom</span
+                >
+                <span
+                  id="detail-category"
+                  class="detail-category"
+                  hidden
+                ></span>
+              </div>
+              <h1 id="detail-name" class="detail-name"></h1>
+              <div id="detail-type-list" class="type-list"></div>
+            </div>
+
+            <img id="detail-sprite" class="detail-sprite" alt="" hidden />
+            <div
+              id="detail-sprite-placeholder"
+              class="detail-sprite-placeholder"
+            >
+              ?
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-body">
+        <div class="detail-body-inner">
+          <div class="detail-columns">
+            <!-- Left Column -->
+            <div class="detail-col">
+              <section class="detail-section">
+                <h2 class="section-title">Measurements</h2>
+                <dl class="measure-grid">
+                  <div class="measure-item">
+                    <dt>Height</dt>
+                    <dd id="detail-height"></dd>
+                  </div>
+                  <div class="measure-item">
+                    <dt>Weight</dt>
+                    <dd id="detail-weight"></dd>
+                  </div>
+                  <div class="measure-item">
+                    <dt>Base XP</dt>
+                    <dd id="detail-base-xp"></dd>
+                  </div>
+                </dl>
+              </section>
+
+              <section class="detail-section">
+                <h2 class="section-title">Abilities</h2>
+                <ul id="detail-abilities" class="tag-list"></ul>
+              </section>
+
+              <section class="detail-section">
+                <h2 class="section-title">Moves</h2>
+                <ul id="detail-moves" class="tag-list"></ul>
+              </section>
+            </div>
+
+            <!-- Right Column -->
+            <div class="detail-col">
+              <section class="detail-section">
+                <h2 class="section-title">Base stats</h2>
+                <div class="stat-bars">
+                  <div class="stat-bar-row">
+                    <span class="stat-bar-label">HP</span>
+                    <span id="stat-hp-val" class="stat-bar-value">0</span>
+                    <div class="stat-bar-track">
+                      <div id="stat-hp-fill" class="stat-bar-fill"></div>
+                    </div>
+                  </div>
+                  <div class="stat-bar-row">
+                    <span class="stat-bar-label">Attack</span>
+                    <span id="stat-atk-val" class="stat-bar-value">0</span>
+                    <div class="stat-bar-track">
+                      <div id="stat-atk-fill" class="stat-bar-fill"></div>
+                    </div>
+                  </div>
+                  <div class="stat-bar-row">
+                    <span class="stat-bar-label">Defense</span>
+                    <span id="stat-def-val" class="stat-bar-value">0</span>
+                    <div class="stat-bar-track">
+                      <div id="stat-def-fill" class="stat-bar-fill"></div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="detail-section">
+                <h2 class="section-title">Info</h2>
+                <dl class="info-list">
+                  <div class="info-row">
+                    <dt>Pokédex ID</dt>
+                    <dd id="info-dex-id"></dd>
+                  </div>
+                  <div class="info-row">
+                    <dt>Source</dt>
+                    <dd id="info-source"></dd>
+                  </div>
+                  <div class="info-row">
+                    <dt>Added</dt>
+                    <dd id="info-added"></dd>
+                  </div>
+                </dl>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ══════════ EDIT POKEMON DIALOG ══════════ -->
+    <dialog id="edit-modal" class="modal" aria-labelledby="edit-modal-title">
+      <div class="modal-inner">
+        <div class="modal-header">
+          <h2 id="edit-modal-title">Edit Pokémon</h2>
+          <button
+            id="edit-modal-close"
+            type="button"
+            class="modal-close-btn"
+            aria-label="Close"
+          >
+            ✕
+          </button>
+        </div>
+
+        <p
+          id="edit-modal-status"
+          class="status modal-status"
+          hidden
+          role="alert"
+        ></p>
+
+        <form id="edit-form" class="form-grid" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="edit-name">Name</label>
+              <input
+                id="edit-name"
+                name="edit-name"
+                type="text"
+                placeholder="e.g. Flamora"
+                autocomplete="off"
+              />
+            </div>
+            <div class="form-field">
+              <label for="edit-categoryId">Category</label>
+              <select id="edit-categoryId" name="edit-categoryId">
+                <option value="">Unchanged</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="edit-types">Types (comma-separated)</label>
+              <input
+                id="edit-types"
+                name="edit-types"
+                type="text"
+                placeholder="Fire, Flying"
+              />
+            </div>
+            <div class="form-field">
+              <label for="edit-baseXp">Base XP</label>
+              <input
+                id="edit-baseXp"
+                name="edit-baseXp"
+                type="number"
+                min="0"
+                placeholder="0"
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="edit-height">Height (m)</label>
+              <input
+                id="edit-height"
+                name="edit-height"
+                type="number"
+                min="0"
+                step="0.1"
+                placeholder="0.0"
+              />
+            </div>
+            <div class="form-field">
+              <label for="edit-weight">Weight (kg)</label>
+              <input
+                id="edit-weight"
+                name="edit-weight"
+                type="number"
+                min="0"
+                step="0.1"
+                placeholder="0.0"
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="edit-hp">HP</label>
+              <input
+                id="edit-hp"
+                name="edit-hp"
+                type="number"
+                min="0"
+                placeholder="0"
+              />
+            </div>
+            <div class="form-field">
+              <label for="edit-attack">Attack</label>
+              <input
+                id="edit-attack"
+                name="edit-attack"
+                type="number"
+                min="0"
+                placeholder="0"
+              />
+            </div>
+            <div class="form-field">
+              <label for="edit-defense">Defense</label>
+              <input
+                id="edit-defense"
+                name="edit-defense"
+                type="number"
+                min="0"
+                placeholder="0"
+              />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="edit-sprite">Sprite Image</label>
+            <input
+              id="edit-sprite"
+              name="edit-sprite"
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/svg+xml,.jpg,.jpeg,.png,.webp,.svg"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="edit-abilities">Abilities (comma-separated)</label>
+            <input
+              id="edit-abilities"
+              name="edit-abilities"
+              type="text"
+              placeholder="Blaze, Solar Power"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="edit-moves">Moves (comma-separated)</label>
+            <input
+              id="edit-moves"
+              name="edit-moves"
+              type="text"
+              placeholder="Tackle, Flamethrower"
+            />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit">Save changes</button>
+            <button type="button" id="edit-modal-cancel" class="btn-ghost">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog
+      id="delete-modal"
+      class="modal"
+      aria-labelledby="delete-modal-title"
+    >
+      <div class="modal-inner">
+        <div class="modal-header">
+          <h2 id="delete-modal-title">Delete Pokémon</h2>
+          <button
+            id="delete-modal-close"
+            type="button"
+            class="modal-close-btn"
+            aria-label="Close"
+          >
+            ✕
+          </button>
+        </div>
+
+        <p>
+          Are you sure you want to delete
+          <span id="delete-pokemon-name"></span>? This action cannot be undone
+        </p>
+
+        <p
+          id="delete-modal-status"
+          class="status modal-status"
+          hidden
+          role="alert"
+        ></p>
+
+        <form id="delete-form" class="form-grid" novalidate>
+          <div class="form-actions">
+            <button type="submit">Delete</button>
+            <button type="button" id="delete-modal-cancel" class="btn-ghost">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- ══════════ TEMPLATES ══════════ -->
+    <template id="tpl-type-badge">
+      <span class="badge"></span>
+    </template>
+
+    <template id="tpl-tag-item">
+      <li></li>
+    </template>
+
+    <template id="tpl-select-option">
+      <option></option>
+    </template>
+  </body>
+</html>

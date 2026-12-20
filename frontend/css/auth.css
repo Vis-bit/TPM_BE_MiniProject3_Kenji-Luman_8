@@ -1,0 +1,43 @@
+body {
+  display: flex;
+}
+
+form {
+  flex: 1;
+  padding: 4rem 6rem;
+  background-color: white;
+  justify-content: center;
+}
+
+form h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+#form-alt-text {
+  text-align: center;
+  color: var(--muted);
+}
+
+#form-alt-text a {
+  color: var(--color-tertiary);
+}
+
+.banner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  max-width: 50%;
+  padding: 4rem;
+  background-color: var(--color-tertiary);
+  color: var(--bg);
+}
+
+.banner h1 {
+  font-size: 4rem;
+}
+
+.banner-icon {
+  width: 4rem;
+}

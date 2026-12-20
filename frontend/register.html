@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/auth.css" />
+    <link rel="icon" type="image/svg" href="public/favicon.svg" />
+    <script src="src/auth.js" type="module" defer></script>
+  </head>
+  <body>
+    <div class="banner">
+      <img class="banner-icon" src="public/favicon.svg" alt="Pokesearch Icon" />
+      <h1>Welcome to <br />PokeSearch!</h1>
+      <p>A place where you can customize and search your very own pokemons!</p>
+    </div>
+    <form id="auth-form" class="form-grid" data-auth="register" novalidate>
+      <h2 id="form-title">Register</h2>
+      <div class="form-field">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          placeholder="e.g. john.doe@gmail.com"
+          autocomplete="off"
+        />
+        <span id="email-error-message" class="field-error"></span>
+      </div>
+
+      <div class="form-field">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          name="username"
+          type="text"
+          placeholder="e.g. John Doe"
+        />
+        <span id="username-error-message" class="field-error"></span>
+      </div>
+
+      <div class="form-field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" />
+        <span id="password-error-message" class="field-error"></span>
+      </div>
+      <span id="error-message" class="status error"></span>
+      <span id="form-alt-text"
+        >Already have an account? <a href="/login.html">Login Now</a></span
+      >
+      <button type="submit">Register</button>
+    </form>
+  </body>
+</html>
