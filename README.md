@@ -65,7 +65,6 @@ MAILTRAP_PORT=2525
 MAILTRAP_USER=your-mailtrap-user
 MAILTRAP_PASS=your-mailtrap-pass
 MAIL_FROM="PokéApp <no-reply@pokesearch.com>"
-MAILTRAP_TOKEN="your-mailtrap-token"
 ```
 
 > `JWT_SECRET` is required — the server refuses to start without it.
@@ -97,10 +96,10 @@ Swagger docs at [http://localhost:3000/api/docs](http://localhost:3000/api/docs)
 
 Both use the password `password1!`.
 
-| Role  | Username | Email                   |
-| ----- | -------- | ----------------------- |
-| Admin | `admin`  | admin@demo.test         |
-| User  | `ash`    | ash.ketchum@gmail.com   |
+| Role  | Username | Email                 |
+| ----- | -------- | --------------------- |
+| Admin | `admin`  | admin@demo.test       |
+| User  | `ash`    | ash.ketchum@gmail.com |
 
 ---
 
@@ -200,20 +199,20 @@ seeded set; admins see and manage every user's Pokémon.
 **POST /api/pokemon** — sent as `multipart/form-data` so a sprite image can be
 attached. Fields:
 
-| Field            | Type    | Notes                                     |
-| ---------------- | ------- | ----------------------------------------- |
-| `name`           | string  | Required, unique                          |
-| `categoryId`     | number  | Required, must exist                      |
-| `baseExperience` | number  | Default 0                                 |
-| `heightMeters`   | number  | Default 0                                 |
-| `weightKg`       | number  | Default 0                                 |
-| `hp`             | number  | Default 0                                 |
-| `attack`         | number  | Default 0                                 |
-| `defense`        | number  | Default 0                                 |
-| `typesText`      | string  | Default "Normal"                          |
-| `abilitiesText`  | string  | Default "None"                            |
-| `movesText`      | string  | Default "Tackle"                          |
-| `isCustom`       | boolean | Default true                              |
+| Field            | Type    | Notes                                       |
+| ---------------- | ------- | ------------------------------------------- |
+| `name`           | string  | Required, unique                            |
+| `categoryId`     | number  | Required, must exist                        |
+| `baseExperience` | number  | Default 0                                   |
+| `heightMeters`   | number  | Default 0                                   |
+| `weightKg`       | number  | Default 0                                   |
+| `hp`             | number  | Default 0                                   |
+| `attack`         | number  | Default 0                                   |
+| `defense`        | number  | Default 0                                   |
+| `typesText`      | string  | Default "Normal"                            |
+| `abilitiesText`  | string  | Default "None"                              |
+| `movesText`      | string  | Default "Tackle"                            |
+| `isCustom`       | boolean | Default true                                |
 | `sprite`         | file    | Optional image (JPEG, PNG, WEBP, SVG, 5 MB) |
 
 `PATCH /api/pokemon/:name` takes the same fields, all optional (at least one
